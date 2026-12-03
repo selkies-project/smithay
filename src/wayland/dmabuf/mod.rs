@@ -713,7 +713,9 @@ impl DmabufState {
             );
 
         let formats = Arc::new(formats);
-        let version = if default_feedback.is_some() { 6 } else { 3 };
+        // Selkies: 5 rather than 6. GTK up to 4.18 binds the version advertised and reads the
+        // `main_device` event version 6 stops sending, dereferencing nothing at `tranche_done`.
+        let version = if default_feedback.is_some() { 5 } else { 3 };
 
         let known_default_feedbacks = Arc::new(Mutex::new(Vec::new()));
         let default_feedback = default_feedback.map(|f| Arc::new(Mutex::new(f.clone())));
