@@ -1307,6 +1307,9 @@ impl X11Wm {
             self.conn
                 .set_selection_owner(x11rb::NONE, selection.atom, selection.timestamp)?;
         }
+        // Nothing else flushes the connection until the next X11 event the WM handles, and an
+        // X11 client that owns the selection keeps serving its own data until its SelectionClear.
+        self.conn.flush()?;
 
         Ok(())
     }
