@@ -61,6 +61,8 @@ jobs:
             - name: Install cargo-cache
               run: cargo install cargo-cache --version ${{ steps.cargocacheversion.outputs.version }}
             - name: Clean cargo cache of old items
+              # cargo-cache's manifest parser has no edition 2024, which this crate's Cargo.toml names: the trim fails, the cache stays as it is
+              continue-on-error: true
               run: cargo cache clean-unref
             - name: System dependencies
               run: sudo apt-get update; sudo apt-get install -y libdrm-dev libudev-dev libgbm-dev libxkbcommon-dev libegl1-mesa-dev libwayland-dev libinput-dev libdbus-1-dev libsystemd-dev libseat-dev libdisplay-info-dev
@@ -427,13 +429,13 @@ jobs:
               run: cp ./doc_index.html ./target/doc/index.html
 
             - name: Upload static files as artifact
-              uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+              uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
               with:
                   path: ./target/doc
 
             - name: Deploy to GitHub Pages
               if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master'  }}
-              uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
+              uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
 permissions:
   pages: write
