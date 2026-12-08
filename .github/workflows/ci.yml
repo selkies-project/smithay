@@ -11,13 +11,13 @@ jobs:
         runs-on: ubuntu-24.04
         steps:
             - name: Checkout sources
-              uses: actions/checkout@v3
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
             - name: Rust toolchain
-              uses: dtolnay/rust-toolchain@stable
+              uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
               with:
                   components: rustfmt
             - name: Cargo cache
-              uses: actions/cache@v3
+              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
               with:
                   path: |
                       ~/.cargo/registry
@@ -30,16 +30,16 @@ jobs:
         runs-on: ubuntu-24.04
         steps:
             - name: Checkout sources
-              uses: actions/checkout@v3
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
             - name: Rust toolchain
-              uses: dtolnay/rust-toolchain@stable
+              uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
               with:
                   components: clippy
             - name: Get date for registry cache
               id: date
               run: echo "::set-output name=date::$(date +'%Y-%m-%d')"
             - name: Cargo registry cache
-              uses: actions/cache@v3
+              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
               with:
                   path: |
                       ~/.cargo/registry/index
@@ -51,7 +51,7 @@ jobs:
               id: cargocacheversion
               run: echo "::set-output name=version::$(cargo search 'cargo-cache' --limit 1 | head -n 1 | cut -d ' ' -f 3 | cut -d '"' -f 2)"
             - name: Cargo binaries cache
-              uses: actions/cache@v3
+              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
               with:
                   path: |
                       ~/.cargo/bin/cargo-cache
@@ -83,14 +83,14 @@ jobs:
 
         steps:
             - name: Checkout sources
-              uses: actions/checkout@v3
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
             - name: Rust toolchain
-              uses: dtolnay/rust-toolchain@1.88
+              uses: dtolnay/rust-toolchain@5445741acf05630efa19e221cc588ebe0842b13d # 1.88
             - name: Get date for registry cache
               id: date
               run: echo "::set-output name=date::$(date +'%Y-%m-%d')"
             - name: Cargo registry cache
-              uses: actions/cache@v3
+              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
               with:
                   path: |
                       ~/.cargo/registry/index
@@ -113,14 +113,14 @@ jobs:
 
         steps:
             - name: Checkout sources
-              uses: actions/checkout@v3
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
             - name: Rust toolchain
-              uses: dtolnay/rust-toolchain@nightly
+              uses: dtolnay/rust-toolchain@6a52aad76a94a5fbc50d567bb5be24419801c1fb # nightly
             - name: Get date for registry cache
               id: date
               run: echo "::set-output name=date::$(date +'%Y-%m-%d')"
             - name: Cargo registry cache
-              uses: actions/cache@v3
+              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
               with:
                   path: |
                       ~/.cargo/registry/index
@@ -136,7 +136,7 @@ jobs:
             - name: Selectively upgrade client-toolkit
               run: cargo update -p smithay-client-toolkit@0.21.0 --precise 0.21.1
             - name: Rust toolchain
-              uses: dtolnay/rust-toolchain@1.88
+              uses: dtolnay/rust-toolchain@5445741acf05630efa19e221cc588ebe0842b13d # 1.88
             - name: Check
               run: cargo check --features "test_all_features"
 
@@ -148,13 +148,13 @@ jobs:
 
         steps:
             - name: Checkout sources
-              uses: actions/checkout@v3
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
             - name: Get date for registry cache
               id: date
               run: echo "::set-output name=date::$(date +'%Y-%m-%d')"
             - name: Cargo registry cache
-              uses: actions/cache@v3
+              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
               with:
                   path: |
                       ~/.cargo/registry/index
@@ -164,10 +164,10 @@ jobs:
                   restore-keys: ${{ runner.os }}-cargo-registry-
 
             - name: Rust toolchain
-              uses: dtolnay/rust-toolchain@stable
+              uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
 
             - name: Install cargo-hack
-              uses: taiki-e/install-action@cargo-hack
+              uses: taiki-e/install-action@f4c805266d325d92a60dbb0f88e62deda20c93ef # cargo-hack
 
             - name: System dependencies
               run: sudo apt-get update; sudo apt-get install -y libdrm-dev libudev-dev libgbm-dev libxkbcommon-dev libegl1-mesa-dev libwayland-dev libinput-dev libdbus-1-dev libsystemd-dev libseat-dev
@@ -188,13 +188,13 @@ jobs:
 
         steps:
             - name: Checkout sources
-              uses: actions/checkout@v3
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
             - name: Get date for registry cache
               id: date
               run: echo "::set-output name=date::$(date +'%Y-%m-%d')"
             - name: Cargo registry cache
-              uses: actions/cache@v3
+              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
               with:
                   path: |
                       ~/.cargo/registry/index
@@ -204,7 +204,7 @@ jobs:
                   restore-keys: ${{ runner.os }}-cargo-registry-
 
             - name: Rust toolchain
-              uses: dtolnay/rust-toolchain@stable
+              uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
 
             - name: System dependencies
               run: sudo apt-get update; sudo apt-get install -y libdrm-dev libudev-dev libgbm-dev libxkbcommon-dev libegl1-mesa-dev libwayland-dev libinput-dev libdbus-1-dev libsystemd-dev libseat-dev libpixman-1-dev
@@ -225,13 +225,13 @@ jobs:
 
         steps:
             - name: Checkout sources
-              uses: actions/checkout@v3
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
             - name: Get date for registry cache
               id: date
               run: echo "::set-output name=date::$(date +'%Y-%m-%d')"
             - name: Cargo registry cache
-              uses: actions/cache@v3
+              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
               with:
                   path: |
                       ~/.cargo/registry/index
@@ -241,7 +241,7 @@ jobs:
                   restore-keys: ${{ runner.os }}-cargo-registry-
 
             - name: Rust toolchain
-              uses: dtolnay/rust-toolchain@stable
+              uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
 
             - name: System dependencies
               run: sudo apt-get update; sudo apt-get install -y libxkbcommon-dev libegl1-mesa-dev libwayland-dev
@@ -262,13 +262,13 @@ jobs:
 
         steps:
             - name: Checkout sources
-              uses: actions/checkout@v3
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
             - name: Get date for registry cache
               id: date
               run: echo "::set-output name=date::$(date +'%Y-%m-%d')"
             - name: Cargo registry cache
-              uses: actions/cache@v3
+              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
               with:
                   path: |
                       ~/.cargo/registry/index
@@ -278,10 +278,10 @@ jobs:
                   restore-keys: ${{ runner.os }}-cargo-registry-
 
             - name: Rust toolchain
-              uses: dtolnay/rust-toolchain@stable
+              uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
 
             - name: Install cargo-hack
-              uses: taiki-e/install-action@cargo-hack
+              uses: taiki-e/install-action@f4c805266d325d92a60dbb0f88e62deda20c93ef # cargo-hack
 
             - name: System dependencies
               run: sudo apt-get update; sudo apt-get install -y libdrm-dev libudev-dev libgbm-dev libxkbcommon-dev libegl1-mesa-dev libwayland-dev libinput-dev libdbus-1-dev libsystemd-dev libseat-dev libdisplay-info-dev
@@ -322,13 +322,13 @@ jobs:
 
         steps:
             - name: Checkout sources
-              uses: actions/checkout@v3
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
             - name: Get date for registry cache
               id: date
               run: echo "::set-output name=date::$(date +'%Y-%m-%d')"
             - name: Cargo registry cache
-              uses: actions/cache@v3
+              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
               with:
                   path: |
                       ~/.cargo/registry/index
@@ -338,12 +338,12 @@ jobs:
                   restore-keys: ${{ runner.os }}-cargo-registry-
 
             - name: Rust toolchain
-              uses: dtolnay/rust-toolchain@nightly
+              uses: dtolnay/rust-toolchain@6a52aad76a94a5fbc50d567bb5be24419801c1fb # nightly
               with:
                   components: llvm-tools-preview
 
             - name: grcov cache
-              uses: actions/cache@v3
+              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
               with:
                   path: |
                       ~/.cargo/bin/grcov
@@ -358,7 +358,7 @@ jobs:
               run: sudo apt-get update; sudo apt-get install -y cmake libgtest-dev google-mock libboost-dev libxkbcommon-dev libwayland-dev libdisplay-info-dev
 
             - name: WLCS build cache
-              uses: actions/cache@v3
+              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
               with:
                   path: wlcs
                   key: ${{ runner.os }}-build-wlcs-${{ hashFiles('./compile_wlcs.sh') }}
@@ -381,8 +381,10 @@ jobs:
               run: grcov . --binary-path ./target/debug -s . -t lcov --branch --llvm --ignore-not-existing --ignore '*/examples/*' --ignore '*/tests/*' --ignore '*/.cargo/registry/*' --excl-br-start "mod tests \{" --excl-start "mod tests \{" --excl-br-line "#\[derive\(" --excl-line "#\[derive\(" -o lcov.info
 
             - name: Upload to codecov.io
-              uses: codecov/codecov-action@v3
+              uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
               with:
+                  token: ${{ secrets.CODECOV_TOKEN }}
+                  files: lcov.info
                   flags: wlcs-${{ matrix.flag }}
 
     doc:
@@ -393,13 +395,13 @@ jobs:
 
         steps:
             - name: Checkout sources
-              uses: actions/checkout@v3
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
             - name: Get date for registry cache
               id: date
               run: echo "::set-output name=date::$(date +'%Y-%m-%d')"
             - name: Cargo registry cache
-              uses: actions/cache@v3
+              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
               with:
                   path: |
                       ~/.cargo/registry/index
@@ -409,7 +411,7 @@ jobs:
                   restore-keys: ${{ runner.os }}-cargo-registry-
 
             - name: Rust toolchain
-              uses: dtolnay/rust-toolchain@master
+              uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
               with:
                   toolchain: nightly-2025-09-26
 
@@ -425,13 +427,13 @@ jobs:
               run: cp ./doc_index.html ./target/doc/index.html
 
             - name: Upload static files as artifact
-              uses: actions/upload-pages-artifact@v3
+              uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
               with:
                   path: ./target/doc
 
             - name: Deploy to GitHub Pages
               if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master'  }}
-              uses: actions/deploy-pages@v4
+              uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
 
 permissions:
   pages: write
