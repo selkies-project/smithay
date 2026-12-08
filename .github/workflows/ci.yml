@@ -434,7 +434,8 @@ jobs:
                   path: ./target/doc
 
             - name: Deploy to GitHub Pages
-              if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master'  }}
+              # The fork has no Pages site: it builds the documentation and leaves publishing to upstream
+              if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && github.repository == 'Smithay/smithay' }}
               uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
 permissions:
