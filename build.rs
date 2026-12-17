@@ -2,9 +2,16 @@
 #[cfg(any(feature = "backend_egl", feature = "renderer_gl"))]
 fn gl_generate() {
     use gl_generator::{Api, Fallbacks, Profile, Registry};
-    use std::{env, fs::File, path::PathBuf};
+    use std::{
+        env,
+        fs::File,
+        path::{Component, PathBuf},
+    };
 
     let dest = PathBuf::from(&env::var("OUT_DIR").unwrap());
+    if !dest.is_absolute() || dest.components().any(|c| c == Component::ParentDir) {
+        panic!("OUT_DIR is not an absolute path free of `..`: {}", dest.display());
+    }
 
     if env::var_os("CARGO_FEATURE_BACKEND_EGL").is_some() {
         let mut file = File::create(dest.join("egl_bindings.rs")).unwrap();

@@ -1,4 +1,8 @@
-use std::{io::Read, time::Duration};
+use std::{
+    io::Read,
+    path::{Component, PathBuf},
+    time::Duration,
+};
 
 use tracing::warn;
 use xcursor::{
@@ -81,6 +85,8 @@ fn frame(mut millis: u32, size: u32, images: &[Image]) -> Image {
 enum Error {
     #[error("Theme has no default cursor")]
     NoDefaultCursor,
+    #[error("Cursor path is not absolute or has `..`: {0:?}")]
+    Path(PathBuf),
     #[error("Error opening xcursor file: {0}")]
     File(#[from] std::io::Error),
     #[error("Failed to parse XCursor file")]
@@ -89,6 +95,9 @@ enum Error {
 
 fn load_icon(theme: &CursorTheme) -> Result<Vec<Image>, Error> {
     let icon_path = theme.load_icon("default").ok_or(Error::NoDefaultCursor)?;
+    if !icon_path.is_absolute() || icon_path.components().any(|c| c == Component::ParentDir) {
+        return Err(Error::Path(icon_path));
+    }
     let mut cursor_file = std::fs::File::open(icon_path)?;
     let mut cursor_data = Vec::new();
     cursor_file.read_to_end(&mut cursor_data)?;
