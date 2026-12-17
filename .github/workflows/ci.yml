@@ -67,13 +67,13 @@ jobs:
             - name: System dependencies
               run: sudo apt-get update; sudo apt-get install -y libdrm-dev libudev-dev libgbm-dev libxkbcommon-dev libegl1-mesa-dev libwayland-dev libinput-dev libdbus-1-dev libsystemd-dev libseat-dev libdisplay-info-dev
             - name: Clippy Smithay
-              run: cargo clippy --features "test_all_features" -- -D warnings
+              run: cargo clippy --locked --features "test_all_features" -- -D warnings
             - name: Clippy Anvil
-              run: cargo clippy --manifest-path "./anvil/Cargo.toml" --features "test_all_features" --no-deps -- -D warnings
+              run: cargo clippy --locked --manifest-path "./anvil/Cargo.toml" --features "test_all_features" --no-deps -- -D warnings
             - name: Clippy Smallvil
-              run: cargo clippy --manifest-path "./smallvil/Cargo.toml" --no-deps -- -D warnings
+              run: cargo clippy --locked --manifest-path "./smallvil/Cargo.toml" --no-deps -- -D warnings
             - name: Clippy drm-extras
-              run: cargo clippy --manifest-path "./smithay-drm-extras/Cargo.toml" --no-deps -- -D warnings
+              run: cargo clippy --locked --manifest-path "./smithay-drm-extras/Cargo.toml" --no-deps -- -D warnings
 
     check-msrv:
         env:
@@ -103,7 +103,7 @@ jobs:
             - name: System dependencies
               run: sudo apt-get update; sudo apt-get install -y libdrm-dev libudev-dev libgbm-dev libxkbcommon-dev libegl1-mesa-dev libwayland-dev libinput-dev libdbus-1-dev libsystemd-dev libseat-dev
             - name: Check
-              run: cargo check --features "test_all_features"
+              run: cargo check --locked --features "test_all_features"
 
     check-minimal:
         env:
@@ -214,7 +214,7 @@ jobs:
             - name: Run tests
               env:
                   RUST_BACKTRACE: full
-              run: cargo test --features "test_all_features"
+              run: cargo test --locked --features "test_all_features"
 
     smallvil-check:
         needs:
@@ -251,7 +251,7 @@ jobs:
             - name: Test smallvil
               env:
                   RUST_BACKTRACE: full
-              run: cargo check --manifest-path "./smallvil/Cargo.toml"
+              run: cargo check --locked --manifest-path "./smallvil/Cargo.toml"
 
     anvil-check-features:
         needs:
@@ -291,7 +291,7 @@ jobs:
             - name: Test features
               env:
                   RUST_BACKTRACE: full
-              run: cargo hack check --each-feature --manifest-path "./anvil/Cargo.toml" --exclude-features profile-with-puffin,profile-with-tracy,profile-with-tracy-mem
+              run: cargo hack check --locked --each-feature --manifest-path "./anvil/Cargo.toml" --exclude-features profile-with-puffin,profile-with-tracy,profile-with-tracy-mem
 
     anvil-wlcs:
         needs:
@@ -372,7 +372,7 @@ jobs:
               env:
                   RUST_BACKTRACE: full
                   RUSTFLAGS: "-Cinstrument-coverage --cfg coverage"
-              run: cargo build --manifest-path "./wlcs_anvil/Cargo.toml"
+              run: cargo build --locked --manifest-path "./wlcs_anvil/Cargo.toml"
 
             - name: Run test suite
               run: ./wlcs/wlcs ./target/debug/libwlcs_anvil.so --gtest_filter="${{ matrix.gtest_filter }}"
@@ -427,7 +427,7 @@ jobs:
             - name: Build Documentation
               env:
                   RUSTDOCFLAGS: --cfg=docsrs -D warnings
-              run: cargo doc --no-deps --features "test_all_features" -p smithay -p calloop:0.14 -p drm -p gbm -p input -p udev -p wayland-server -p wayland-backend -p wayland-protocols -p winit -p x11rb -p tracing
+              run: cargo doc --locked --no-deps --features "test_all_features" -p smithay -p calloop:0.14 -p drm -p gbm -p input -p udev -p wayland-server -p wayland-backend -p wayland-protocols -p winit -p x11rb -p tracing
 
             - name: Setup index
               run: cp ./doc_index.html ./target/doc/index.html
