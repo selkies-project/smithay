@@ -7,6 +7,11 @@ mod input;
 mod state;
 mod winit;
 
+use std::{
+    os::unix::fs::PermissionsExt,
+    path::{Path, PathBuf},
+};
+
 use smithay::reexports::{calloop::EventLoop, wayland_server::Display};
 pub use state::Smallvil;
 
@@ -44,17 +49,33 @@ fn init_logging() {
     }
 }
 
+/// Runs the client `-c`/`--command` names, `weston-terminal` by default. A path runs as given, from the
+/// current directory when relative; a bare name runs the first executable of that name in an absolute
+/// `PATH` directory.
 fn spawn_client() {
-    let mut args = std::env::args().skip(1);
+    let mut args = std::env::args_os().skip(1);
     let flag = args.next();
-    let arg = args.next();
+    let program = match (flag.as_ref().and_then(|flag| flag.to_str()), args.next()) {
+        (Some("-c" | "--command"), Some(command)) => PathBuf::from(command),
+        _ => PathBuf::from("weston-terminal"),
+    };
 
-    match (flag.as_deref(), arg) {
-        (Some("-c") | Some("--command"), Some(command)) => {
-            std::process::Command::new(command).spawn().ok();
-        }
-        _ => {
-            std::process::Command::new("weston-terminal").spawn().ok();
-        }
+    let path = if program.is_absolute() {
+        Some(program)
+    } else if program.components().count() > 1 {
+        std::path::absolute(&program).ok()
+    } else {
+        std::env::split_paths(&std::env::var_os("PATH").unwrap_or_default())
+            .filter(|dir| dir.is_absolute())
+            .map(|dir| dir.join(&program))
+            .find(|path| is_executable(path))
+    };
+    if let Some(path) = path {
+        std::process::Command::new(path).spawn().ok();
     }
+}
+
+fn is_executable(path: &Path) -> bool {
+    path.metadata()
+        .is_ok_and(|meta| meta.is_file() && meta.permissions().mode() & 0o111 != 0)
 }
