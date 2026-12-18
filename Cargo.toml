@@ -137,6 +137,10 @@ required-features = ["backend_vulkan"]
 name = "buffer_test"
 required-features = ["backend_drm", "backend_gbm", "backend_egl", "backend_vulkan", "renderer_gl"]
 
+[[test]]
+name = "shm_resize"
+required-features = ["wayland_frontend", "wayland-client"]
+
 [[bench]]
 name = "benchmark"
 harness = false
