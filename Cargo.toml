@@ -82,6 +82,7 @@ clap = { version = "4", features = ["derive"] }
 criterion = { version = "0.5" }
 image = "0.25"
 tracing-subscriber = { version = "0.3.16", features = ["env-filter"] }
+wayland-protocols = { version = "0.32.13", features = ["client"] }
 
 [build-dependencies]
 gl_generator = { version = "0.14", optional = true }
@@ -139,6 +140,10 @@ required-features = ["backend_drm", "backend_gbm", "backend_egl", "backend_vulka
 
 [[test]]
 name = "shm_resize"
+required-features = ["wayland_frontend", "wayland-client"]
+
+[[test]]
+name = "xdg_window_geometry"
 required-features = ["wayland_frontend", "wayland-client"]
 
 [[bench]]

@@ -249,6 +249,7 @@ where
                         xdg_wm_base::Error::Role,
                         "xdg_surface must have a role of xdg_toplevel or xdg_popup.",
                     );
+                    return;
                 }
 
                 if width <= 0 || height <= 0 {
