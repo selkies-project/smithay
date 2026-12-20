@@ -139,6 +139,10 @@ name = "buffer_test"
 required-features = ["backend_drm", "backend_gbm", "backend_egl", "backend_vulkan", "renderer_gl"]
 
 [[test]]
+name = "invalid_sizes"
+required-features = ["wayland_frontend", "wayland-client"]
+
+[[test]]
 name = "shm_resize"
 required-features = ["wayland_frontend", "wayland-client"]
 
